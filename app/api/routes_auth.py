@@ -5,7 +5,7 @@ from app.core.security import create_token
 router= APIRouter()
 
 class AuthInput(BaseModel):
-    username: str
+    username: str  
     password: str
 
 
