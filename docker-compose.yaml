@@ -1,4 +1,5 @@
 version: '3.9'
+
 services:
   api:
     build: .
@@ -14,24 +15,26 @@ services:
       - prometheus
     networks:
       - backend
-  
+
   redis:
     image: redis:alpine
     container_name: redis1
     ports:
       - "6379:6379"
-  
+    networks:
+      - backend
+
   prometheus:
     image: prom/prometheus:latest
     container_name: prometheus1
     volumes:
-      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
     ports:
       - "9090:9090"
     networks:
       - backend
-  
-  graphana:
+
+  grafana:
     image: grafana/grafana:latest
     container_name: grafana1
     ports:
@@ -40,6 +43,7 @@ services:
       - prometheus
     networks:
       - backend
-  networks:
-    backend:
-      driver: bridge
+
+networks:
+  backend:
+    driver: bridge
